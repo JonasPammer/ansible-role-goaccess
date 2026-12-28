@@ -22,6 +22,10 @@
   automergeType: "branch",
   packageRules: [
     {
+      matchPackageNames: ["python"],
+      allowedVersions: "<3.12",
+    },
+    {
       matchDepTypes: ["action"],
       labels: ["kind/dependencies", "kind/infrastructure"],
       automerge: true,
