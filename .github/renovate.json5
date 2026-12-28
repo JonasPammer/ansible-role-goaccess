@@ -22,7 +22,7 @@
   automergeType: "branch",
   packageRules: [
     {
-      matchPackageNames: ["python"],
+      matchPackageNames: ["python", "actions/python-versions"],
       allowedVersions: "<3.12",
     },
     {
