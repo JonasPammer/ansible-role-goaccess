@@ -1,8 +1,16 @@
 ---
 roles:
   - name: jonaspammer.bootstrap
+    src: https://github.com/JonasPammer/ansible-role-bootstrap.git
+    scm: git
+    version: "3.0.3+2"
   - name: jonaspammer.apache2
+    src: https://github.com/JonasPammer/ansible-role-apache2.git
+    scm: git
+    version: "1.0.1+1"
 
 # NOTE: list all collections used here (even if included in `ansible`)
 collections:
-  - name: community.general
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: "14.1.0"
