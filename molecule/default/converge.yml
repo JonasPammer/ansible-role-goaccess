@@ -15,6 +15,8 @@
     goaccess_conf_file_group: "{{ goaccess_conf_file_owner }}"
     goaccess_conf_log_file_group: "{{ goaccess_conf_file_group }}"
     goaccess_conf_log_dir_mode: u=rwx,g=rx,o=
+    # newer versions need write access to the directory of the report
+    goaccess_systemd_html_output_file: /var/www/html/goaccess/index.html
 
   pre_tasks:
     - name: create linux group
@@ -28,6 +30,13 @@
         shell: /bin/bash # for sanity of debugging
         groups:
           - "{{ 'adm' if ansible_os_family == 'Debian' else 'root' }}" # for being able to read in /var/log/apache2
+    - name: create directory of the report
+      ansible.builtin.file:
+        path: "{{ goaccess_systemd_html_output_file | dirname }}"
+        state: directory
+        owner: "{{ goaccess_conf_file_owner }}"
+        group: "{{ goaccess_conf_file_group }}"
+        mode: u=rwx,g=rx,o=rx
 
   roles:
     - role: "ansible-role-goaccess"

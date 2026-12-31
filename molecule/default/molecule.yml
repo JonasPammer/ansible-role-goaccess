@@ -30,7 +30,8 @@ provisioner:
   config_options:
     defaults:
       interpreter_python: auto_silent
-      callbacks_enabled: profile_tasks, timer, yaml
-      stdout_callback: yaml
+      callbacks_enabled: profile_tasks, timer
+      stdout_callback: default
+      callback_result_format: yaml
 verifier:
   name: ansible

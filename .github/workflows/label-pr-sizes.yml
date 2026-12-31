@@ -2,7 +2,7 @@
 name: label size of PRs
 
 "on":
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize]
 
 permissions:
@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   size-label:
+    # the token of a pull request from a fork may not write labels
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: size-label

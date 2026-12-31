@@ -159,6 +159,16 @@ jobs:
           path: ~/.cache/pre-commit
           key: ${{ hashFiles('**/.pre-commit-config.yaml') }}
 
+      - name: build debian11 image which uses the debian archive
+        # the mirrors no longer carry all of its packages
+        if: matrix.distro == 'debian11'
+        run: |
+          docker build --tag geerlingguy/docker-debian11-ansible:latest - <<HEREDOC
+          FROM geerlingguy/docker-debian11-ansible:latest
+          RUN sed -i -E 's#(deb|security).debian.org#archive.debian.org#g' /etc/apt/sources.list \
+            && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99archive
+          HEREDOC
+
       - name: Install test dependencies.
         run: pip3 install -r requirements-dev.txt
 
