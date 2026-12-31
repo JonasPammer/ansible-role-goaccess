@@ -51,7 +51,7 @@ jobs:
         run: asciidoctor -b docbook README.adoc
 
       - name: Generate README.md from README.xml using pandoc
-        uses: docker://pandoc/core@sha256:2b79262284929afdbe98b73097bfc6ed0e1fb5b0ea59db984890e6b84d5fe17a
+        uses: docker://pandoc/core@sha256:df62c5d5f50fea35a6552ae2eba8f184fc10332352de7e392bf4904ae04e992e
         with:
           args: "-f docbook -t markdown_strict README.xml -o README.md --wrap=none"
 
